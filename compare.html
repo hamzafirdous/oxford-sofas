@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection Compare Page</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <link rel="stylesheet" href="compare.css">
+    <link rel="stylesheet" href="index.css">
+
+    </head>
+
+<body>
+
+
+  <div id="navbar"></div>
+
+<div class="container py-5">
+    <h1 class="text-center mb-5 mt-5">Compare Our Sofa Collections</h1>
+
+    <div class="row">
+
+        <!-- GRAND COLLECTION -->
+        <div class="col-lg-4 col-md-6 mb-4">
+            <h3 class="collection-title">Grand Collection</h3>
+            <label>Collection Select</label>
+            <select id="grandBrand" onchange="updateGrand()" class="form-select mb-3">
+                <option selected>Select...</option>
+                <option value="Luxury">Luxury Collection</option>
+                <option value="Grand">Grand Collection</option>
+                <option value="Nova">Nova Collection</option>
+            </select>
+            <div class="card text-center p-3">
+                <img src="images/noimage.png" id="grandImg" class="img-fluid mb-3">
+                <h4 id="grandTitle">Select Collection</h4>
+                <h6 id="grandModel"></h6>
+                <p id="grandDesc"></p>
+            </div>
+        </div>
+
+        <!-- NOVA COLLECTION -->
+        <div class="col-lg-4 col-md-6 mb-4">
+            <h3 class="collection-title">Nova Collection</h3>
+            <label>Collection Select</label>
+            <select id="novaBrand" onchange="updateNova()" class="form-select mb-3">
+                <option selected>Select...</option>
+                <option value="Luxury">Luxury Collection</option>
+                <option value="Grand">Grand Collection</option>
+                <option value="Nova">Nova Collection</option>
+            </select>
+            <div class="card text-center p-3">
+                <img src="images/noimage.png" id="novaImg" class="img-fluid mb-3">
+                <h4 id="novaTitle">Select Collection</h4>
+                <h6 id="novaModel"></h6>
+                <p id="novaDesc"></p>
+            </div>
+        </div>
+
+        <!-- LUXURY COLLECTION -->
+        <div class="col-lg-4 col-md-12 mb-4">
+            <h3 class="collection-title">Luxury Collection</h3>
+            <label>Collection Select</label>
+            <select id="luxBrand" onchange="updateLuxury()" class="form-select mb-3">
+                <option selected>Select...</option>
+                <option value="Luxury">Luxury Collection</option>
+                <option value="Grand">Grand Collection</option>
+                <option value="Nova">Nova Collection</option>
+            </select>
+            <div class="card text-center p-3">
+                <img src="images/noimage.png" id="luxImg" class="img-fluid mb-3">
+                <h4 id="luxTitle">Select Collection</h4>
+                <h6 id="luxModel"></h6>
+                <p id="luxDesc"></p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="footer"></div>
+
+<script>
+const collections = {
+    Luxury: {
+        img: "assests/images 2/pexels-ekaterina-bolovtsova-6312016.jpg",
+        title: "Luxury Collection",
+        model: "Velvet Crown 5-Seater",
+        desc: "Premium velvet fabric, golden legs, and high-density foam."
+    },
+    Grand: {
+        img: "assests/images 2/pexels-artbovich-6207817.jpg",
+        title: "Grand Collection",
+        model: "Royal Chester 3-Seater",
+        desc: "Classic royal design with wooden frame and deep cushions."
+    },
+    Nova: {
+        img: "assests/images 2/pexels-artbovich-6758245.jpg",
+        title: "Nova Collection",
+        model: "Nova Flex L-Shape",
+        desc: "Modern design, space-saving L-shape with soft fabric finish."
+    }
+};
+
+function updateCard(selectId, imgId, titleId, modelId, descId) {
+    let selected = document.getElementById(selectId).value;
+    let otherSelects = ["grandBrand", "novaBrand", "luxBrand"].filter(id => id !== selectId);
+
+    for (let other of otherSelects) {
+        if (document.getElementById(other).value === selected && selected !== "Select...") {
+            swal("Warning", "Same Collection cannot be selected twice!", "warning");
+            document.getElementById(selectId).selectedIndex = 0;
+            return;
+        }
+    }
+
+    if (collections[selected]) {
+        document.getElementById(imgId).src = collections[selected].img;
+        document.getElementById(titleId).innerHTML = collections[selected].title;
+        document.getElementById(modelId).innerHTML = collections[selected].model;
+        document.getElementById(descId).innerHTML = collections[selected].desc;
+    } else {
+        document.getElementById(imgId).src = "images/noimage.png";
+        document.getElementById(titleId).innerHTML = "Select Collection";
+        document.getElementById(modelId).innerHTML = "";
+        document.getElementById(descId).innerHTML = "";
+    }
+}
+
+function updateGrand() {
+    updateCard("grandBrand", "grandImg", "grandTitle", "grandModel", "grandDesc");
+}
+function updateNova() {
+    updateCard("novaBrand", "novaImg", "novaTitle", "novaModel", "novaDesc");
+}
+function updateLuxury() {
+    updateCard("luxBrand", "luxImg", "luxTitle", "luxModel", "luxDesc");
+}
+</script>
+
+        <script src="navbar.js"></script>
+        <script src="footer.js"></script>
+</body>
+
+</html>
+        

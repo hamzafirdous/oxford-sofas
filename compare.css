@@ -1,0 +1,51 @@
+body {
+            background: linear-gradient(135deg, #1f1c2c, #928dab);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        h1 {
+            color: #fff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .card {
+            border-radius: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background: linear-gradient(145deg, #ffffff20, #ffffff10);
+            backdrop-filter: blur(8px);
+            color: #fff;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-select {
+            background: #ffffff10;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .form-select option {
+            background: #343a40;
+            color: #fff;
+        }
+
+        img {
+            border-radius: 15px;
+            max-height: 200px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .collection-title {
+            margin-bottom: 1.5rem;
+            color: #ffd700;
+            text-align: center;
+            text-shadow: 1px 1px 4px #000;
+        }

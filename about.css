@@ -1,0 +1,166 @@
+body{
+  background:#0f0f1a;
+  color:white;
+  font-family:Segoe UI, sans-serif;
+}
+
+/* HERO */
+.about-hero{
+  height:50vh;
+  background:url(assests/images/pexels-artbovich-6980714.jpg) center/cover no-repeat;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.about-hero .overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,#a578d5,#9cbaee);
+  opacity:.8;
+}
+
+.about-hero .content{
+  position:relative;
+  z-index:2;
+}
+
+/* ABOUT SECTION */
+.about-section{
+  padding:80px 0;
+}
+
+.about-box{
+  background:rgba(255,255,255,0.05);
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 0 20px rgba(0,255,255,0.2);
+  transition:.4s;
+}
+
+.about-box:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 30px cyan;
+}
+
+/* IMAGE */
+.about-img img{
+  transition:.4s;
+}
+
+.about-img img:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px cyan;
+}
+
+/* GLOW BUTTON */
+.btn-glow{
+  background:linear-gradient(45deg,#ff00cc,#3333ff);
+  border:none;
+  color:white;
+  padding:12px 30px;
+  border-radius:30px;
+  transition:.4s;
+}
+
+.btn-glow:hover{
+  box-shadow:0 0 15px #ff00cc,0 0 30px #3333ff;
+  transform:scale(1.05);
+}
+
+/* STATS */
+.stats-section{
+  background:linear-gradient(120deg,#6a11cb,#2575fc);
+  padding:60px 0;
+}
+
+.stat-box{
+  background:rgba(0,0,0,0.3);
+  padding:25px;
+  border-radius:15px;
+  transition:.4s;
+}
+
+.stat-box:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 20px white;
+}
+
+
+
+
+
+
+
+
+/* headercss */
+
+
+.custom-nav {
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+  transition: 0.4s;
+ 
+}
+
+/* Scroll effect */
+.custom-nav.scrolled {
+  background: #000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* Nav links */
+.navbar .nav-link {
+  color: #fff;
+  font-weight: 500;
+  margin: 0 8px;
+  position: relative;
+}
+
+.navbar .nav-link::after {
+  content: "";
+  width: 0%;
+  height: 2px;
+  background: #ff4d4d;
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  transition: 0.3s;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+  width: 100%;
+}
+
+/* Dropdown animation */
+.dropdown-menu.animate {
+  animation: fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* Shop Now button */
+.btn-glow {
+  background: linear-gradient(45deg, #ff4d4d, #ff9f1a);
+  color: #fff;
+  padding: 8px 22px;
+  border-radius: 30px;
+  border: none;
+  box-shadow: 0 0 10px rgba(255,77,77,0.7);
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 20px rgba(255,77,77,1);
+  transform: scale(1.05);
+  transition: 0.3s;
+}
+.dropdown-item:hover {
+  background: #ff4d4d;
+  color: white;
+}
+
